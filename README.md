@@ -11,6 +11,8 @@ Apps and shared tools for the BMW iDrive 7 head unit (MGU), installed from the M
 The tools live only here, so the Store never sees the same tool id from two sources. Moonride and RideTube
 require `jap-node22` from this source.
 
+Moonride, RideTube and RideWatch use these tools. All three are on the [Everything Patched projects page](https://everythingpatched.com/projects/).
+
 ![iDrive Monitor on a quiet head unit](docs/media/sysmon.png)
 
 *iDrive Monitor on a quiet head unit.*
