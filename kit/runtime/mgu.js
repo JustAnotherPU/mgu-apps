@@ -1,4 +1,6 @@
 'use strict';
+
+const { openMappedEntry, errorText } = require('./open-entry');
 /**
  * mgu.js - the MGU App Kit runtime. Sits on top of BMW's oap-sdk and gives an
  * app everything it needs in a few calls:
@@ -695,10 +697,10 @@ async function runInner(impl) {
         const map = mapped[uuid] ? Promise.resolve() : ui.rhmi.mapEntryState(uuid, mainState).then(() => { mapped[uuid] = true; });
         opening = map
             .then(() => (mainState && mainState.updateResources ? mainState.updateResources().catch(() => {}) : null))
-            .then(() => ui.rhmi.openEntryState(uuid))
+            .then(() => openMappedEntry(ui.rhmi, uuid, mainName, () => { delete mapped[uuid]; }))
             .then(() => ui._setVisible(mainName, true))
             .catch((e) => {
-                if ((tries || 1) > 1 && /INVALID/.test(String(e && e.message ? e.message : e) + ' ' + JSON.stringify(e || {}))) again = true;
+                if ((tries || 1) > 1 && /INVALID/.test(errorText(e))) again = true;
                 else log.error('open entry state', e);
             })
             .then(() => {
